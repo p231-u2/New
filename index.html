@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hey Beautiful</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* General Styling */
+        body {
+            background-color: #f7f3f2; /* Light beige/pinkish background */
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            color: #333;
+        }
+
+        h1 {
+            font-family: 'Kalam', cursive;
+            color: #555;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #777;
+            margin-top: 0;
+        }
+
+        .down-arrow {
+            font-size: 1.5rem;
+            color: #ff6b81;
+            margin: 10px 0 30px 0;
+            display: block;
+        }
+
+        /* Polaroid Gallery Styling */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 20px 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 200px;
+            border-radius: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .polaroid p {
+            font-family: 'Kalam', cursive;
+            margin: 10px 0 0 0;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        .tilt-left { transform: rotate(-3deg); }
+        .tilt-right { transform: rotate(4deg); }
+
+        /* Proposal Box Styling */
+        .proposal-container {
+            background-color: #e5f0ea; /* Light greenish/grey box */
+            border-radius: 20px;
+            padding: 30px 20px;
+            margin: 40px auto 60px auto;
+            max-width: 400px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .proposal-container h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 10px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        #btn-yes {
+            background-color: #88d49e; /* Cute green */
+            color: white;
+        }
+
+        #btn-no {
+            background-color: #ff6b6b; /* Cute red */
+            color: white;
+            position: relative; /* Needed for the moving effect */
+        }
+
+        /* Success Screen Styling */
+        #success-screen {
+            display: none; /* Hidden by default */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #f7f3f2;
+        }
+
+        #success-screen.hidden {
+            display: none !important;
+        }
+
+        .hearts {
+            color: #ff6b81;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+        }
+
+        .success-gif {
+            width: 300px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        #btn-close {
+            background-color: #aebaba;
+            color: white;
+            margin-top: 20px;
+        }
+
+        #main-content {
+            transition: opacity 0.5s ease;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-content">
+        <br><br>
+        <h1>Hey Beautiful</h1>
+        <p class="subtitle">Tumhare liye kuch special hai...</p>
+        <span class="down-arrow">↓</span>
+
+        <div class="gallery">
+            <div class="polaroid tilt-left">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Photo 1">
+                <p>Teri muskaan meri jaan hai...</p>
+            </div>
+            <div class="polaroid tilt-right">
+                <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Photo 2">
+                <p>Mera favourite view</p>
+            </div>
+            <div class="polaroid tilt-left">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Photo 3">
+                <p>Ye smile hamesha rakhna</p>
+            </div>
+        </div>
+
+        <div class="proposal-container">
+            <div style="font-size: 3rem; margin-bottom: 10px;">🙋🏻‍♂️</div>
+            <h2>Will you go on a date with me?</h2>
+            <p class="subtitle">Kya hum mere saath date pe chalogi?</p>
+            
+            <div class="buttons">
+                <button id="btn-yes">Haan ji !</button>
+                <button id="btn-no">Nahi</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-screen" class="hidden">
+        <h1>Yayyyy!</h1>
+        <div class="hearts">❤️❤️❤️❤️❤️</div>
+        <p>You just made my day, now let me make yours.</p>
+        
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2F3bXJ1dXB6MW43NW5tZG40MDF3bzV0cW11NnVweDkzeGhlMnZzeSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/VzQ9PUdifClRm/giphy.gif" alt="Cute couple hug" class="success-gif">
+        
+        <p class="subtitle" style="font-family: 'Kalam', cursive; font-size: 1.2rem;">See you soon! Can't wait!</p>
+        <button id="btn-close">Close</button>
+    </div>
+
+    <script>
+        const noButton = document.getElementById('btn-no');
+        const yesButton = document.getElementById('btn-yes');
+        const mainContent = document.getElementById('main-content');
+        const successScreen = document.getElementById('success-screen');
+        const closeButton = document.getElementById('btn-close');
+
+        // Function to make the "Nahi" button run away
+        function moveButton() {
+            // Calculate random positions within the window
+            const x = Math.random() * (window.innerWidth - noButton.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - noButton.offsetHeight - 20);
+            
+            // Apply new position
+            noButton.style.position = 'fixed';
+            noButton.style.left = `${Math.max(10, x)}px`;
+            noButton.style.top = `${Math.max(10, y)}px`;
+            // Add a smooth transition
+            noButton.style.transition = 'top 0.2s ease, left 0.2s ease';
+        }
+
+        // Trigger movement on hover (for computers) and touch (for mobile)
+        noButton.addEventListener('mouseover', moveButton);
+        noButton.addEventListener('touchstart', moveButton);
+
+        // When "Haan ji !" is clicked
+        yesButton.addEventListener('click', () => {
+            mainContent.classList.add('hidden');
+            successScreen.classList.remove('hidden');
+        });
+
+        // When "Close" is clicked
+        closeButton.addEventListener('click', () => {
+            // You can change this to redirect anywhere, or just reload the page
+            window.location.reload();
+        });
+    </script>
+
+</body>
+</html>
